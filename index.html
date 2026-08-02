@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatSphere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- mathjs powers the calculator, unit-conversion, and math-solving skills -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.min.js"></script>
+</head>
+<body>
+
+<div class="ambient"><span></span><span></span><span></span></div>
+
+<div class="app">
+  <header>
+    <div class="orb-mark"></div>
+    <div class="brand">
+      <h1>ChatSphere</h1>
+      <p><span class="status-dot"></span> online, ready to talk</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="speak-toggle" title="Toggle voice replies" aria-label="Toggle voice replies" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="3 9 8 9 13 4 13 20 8 15 3 15 3 9"></polygon>
+          <path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7"></path>
+          <path class="wave wave-outer" d="M19 6a9 9 0 0 1 0 12"></path>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="clear-btn" title="Clear conversation" aria-label="Clear conversation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+          <path d="M10 11v6"></path>
+          <path d="M14 11v6"></path>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="thread" id="thread"></div>
+
+  <div class="suggestions" id="suggestions">
+    <div class="chip">What can you do?</div>
+    <div class="chip">15% of 240</div>
+    <div class="chip">sqrt(144) + 7^2</div>
+    <div class="chip">5 km to miles</div>
+    <div class="chip">100 usd to inr</div>
+    <div class="chip">Weather in Jaipur</div>
+    <div class="chip">News in India</div>
+    <div class="chip">Time in Tokyo</div>
+    <div class="chip">Capital of Japan</div>
+    <div class="chip">Who is Marie Curie</div>
+    <div class="chip">Define serendipity</div>
+    <div class="chip">Sing me a song</div>
+    <div class="chip">/help</div>
+  </div>
+
+  <form id="chat-form">
+    <div class="input-wrap">
+      <textarea id="input" rows="1" placeholder="Message ChatSphere... (try /help)" autofocus></textarea>
+    </div>
+    <button type="button" class="mic-btn" id="mic-btn" aria-label="Voice input" aria-pressed="false" title="Speak your message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+        <path d="M5 10a7 7 0 0 0 14 0"></path>
+        <line x1="12" y1="19" x2="12" y2="22"></line>
+      </svg>
+    </button>
+    <button type="submit" class="send" id="send-btn" aria-label="Send message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="5 12 12 5 19 12"></polyline>
+      </svg>
+    </button>
+  </form>
+
+  <footer>ChatSphere &mdash; rule-based chat, plus math, unit &amp; currency conversion, weather, news, time zones, Wikipedia &amp; dictionary lookups, an original sing-along, and voice in/out &mdash; all via free public APIs. Try <strong>/help</strong>.</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
